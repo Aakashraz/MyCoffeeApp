@@ -1,5 +1,6 @@
 package com.example.mycoffeeapp.presentation.screens.detailscreen
 
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import com.example.mycoffeeapp.R
@@ -23,5 +24,13 @@ fun DetailScreen() {
     Scaffold(
         topBar = { DetailScreenTopAppBar() },
         bottomBar = { DetailScreenBottomBar() }
-    ) { }
+    ) {
+        innerPadding ->
+
+        LazyColumn() {
+            item {
+//                ProductDetailsContent(product = Product, innerPadding)
+            }
+        }
+    }
 }
