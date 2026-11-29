@@ -3,12 +3,13 @@ package com.example.mycoffeeapp.presentation.screens.detailscreen
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
 import com.example.mycoffeeapp.R
 import com.example.mycoffeeapp.domain.model.Product
 
 
 @Composable
-fun DetailScreen() {
+fun DetailScreen(productId: Int,navController: NavController) {
 
     // Displaying Products
     val products = listOf(
