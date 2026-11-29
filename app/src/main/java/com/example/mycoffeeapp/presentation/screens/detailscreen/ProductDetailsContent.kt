@@ -118,20 +118,18 @@ fun ProductDetailsContent(product: Product, innerPadding: PaddingValues) {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        var selectedSizeText by remember { mutableStateOf("S") }
+        var selectedSizeText by remember { mutableStateOf("M") }
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(30.dp)
         ) {
 
-            listOf("S", "M", "L").forEach { sizeText ->
+            listOf("S", "M", "L").forEach { size ->
                 SizeSelectChip(
-                    sizeText = sizeText,
-                    selected = selectedSizeText == sizeText,
-                    onClick = { selectedSizeText = sizeText },
-                    Modifier
-                        .weight(1f)
-                        .height(46.dp)
+                    sizeText = size,
+                    selected = selectedSizeText == size,
+                    onClick = { selectedSizeText = size },
+                    Modifier.weight(1f)
                 )
             }
         }

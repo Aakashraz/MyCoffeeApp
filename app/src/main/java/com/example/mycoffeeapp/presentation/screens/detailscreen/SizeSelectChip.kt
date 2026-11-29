@@ -19,9 +19,13 @@ import com.example.mycoffeeapp.presentation.theme.CharcoalGray
 import com.example.mycoffeeapp.presentation.theme.LightBrown
 
 
-
 @Composable
-fun SizeSelectChip( sizeText: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier) {
+fun SizeSelectChip(
+    sizeText: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
 
     Box(
         contentAlignment = Alignment.Center,
@@ -36,7 +40,7 @@ fun SizeSelectChip( sizeText: String, selected: Boolean, onClick: () -> Unit, mo
                 shape = RoundedCornerShape(16.dp)
             )
             .height(46.dp)
-            .clickable { onClick() }
+            .clickable ( onClick=onClick )
 
     ) {
         Text(
