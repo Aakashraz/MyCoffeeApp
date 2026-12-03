@@ -1,10 +1,12 @@
 package com.example.mycoffeeapp.presentation.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.example.mycoffeeapp.presentation.screens.detailscreen.DetailScreen
 import com.example.mycoffeeapp.presentation.screens.homescreen.HomeScreen
 import com.example.mycoffeeapp.presentation.screens.welcomescreen.WelcomeScreen
 
@@ -25,10 +27,10 @@ fun NavGraph() {
             HomeScreen(navController)
         }
 
-        composable<Routes.DetailScreen> { backStackEntry ->
+        composable<Routes.Detail> { backStackEntry ->
 
-            val args = backStackEntry.toRoute<Routes.DetailScreen>()
-            Routes.DetailScreen(productId = args.productId)
+            val args = backStackEntry.toRoute<Routes.Detail>()
+            DetailScreen(productId = args.productId, navController = navController)
         }
     }
 }

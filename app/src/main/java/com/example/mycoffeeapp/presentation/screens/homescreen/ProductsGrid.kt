@@ -10,11 +10,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.mycoffeeapp.domain.model.Product
 
 
 @Composable
-fun ProductsGrid(products: List<Product>, topContent: @Composable () -> Unit) {
+fun ProductsGrid(products: List<Product>, navController: NavController, topContent: @Composable () -> Unit) {
 
     LazyColumn(
         modifier = Modifier
@@ -30,13 +31,15 @@ fun ProductsGrid(products: List<Product>, topContent: @Composable () -> Unit) {
             ) {
                 ProductCard(
                     product = rowItems[0],
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    navController = navController
                 )
 
                 if (rowItems.size == 2) {
                     ProductCard(
                         product = rowItems[1],
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        navController = navController
                     )
                 } else {
                     Spacer(modifier = Modifier.weight(1f))

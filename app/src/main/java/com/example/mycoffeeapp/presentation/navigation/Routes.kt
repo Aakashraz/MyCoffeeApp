@@ -11,5 +11,5 @@ sealed class Routes {
     object HomeScreen : Routes()
 
     @Serializable
-    data class DetailScreen (val productId: Int): Routes()
+    data class Detail (val productId: Int): Routes()
 }

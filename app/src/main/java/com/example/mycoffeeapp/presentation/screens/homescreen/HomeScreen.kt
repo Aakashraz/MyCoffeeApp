@@ -71,7 +71,7 @@ fun HomeScreen(navController: NavController) {
                 Product(7, "Iced Mocha", "Refreshing & Rich", 4.70, R.drawable.coffee_4),
             )
 
-            ProductsGrid(products=products) {
+            ProductsGrid(products=products, navController = navController) {
 
                 Text(
                     text = "Location",
