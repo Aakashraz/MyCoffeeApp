@@ -63,7 +63,7 @@ fun PaymentModeSelectionCard( totalAmount: Double) {
                             )
                         )
 
-                        Spacer(modifier = Modifier.height(4.dp))
+//                        Spacer(modifier = Modifier.height(2.dp))
 
                         Text(
                             text = "$ $totalAmount",
@@ -77,7 +77,6 @@ fun PaymentModeSelectionCard( totalAmount: Double) {
                     Icon(
                         painter = painterResource(R.drawable.ic_dropdown_menu_outlined_24dp),
                         contentDescription = "Change Payment Mode",
-                        modifier = Modifier.size(22.dp)
                     )
                 }
 
