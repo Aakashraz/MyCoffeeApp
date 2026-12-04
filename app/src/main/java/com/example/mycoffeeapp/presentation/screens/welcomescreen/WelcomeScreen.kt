@@ -77,7 +77,7 @@ fun WelcomeScreen(navController: NavController) {
                 shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = LightBrown,
-                    contentColor = Color.Black
+                    contentColor = Color.White
                 )
             ) {
                 Text(

@@ -20,7 +20,7 @@ import com.example.mycoffeeapp.R
 @OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
-fun CartScreenTopAppBar(navController: NavController) {
+fun CartScreenTopAppBar() {
 
     TopAppBar(
         title = {
@@ -37,7 +37,7 @@ fun CartScreenTopAppBar(navController: NavController) {
                 contentDescription = "Go Back",
                 modifier = Modifier
                     .padding(start = 12.dp)
-                    .clickable(onClick = { navController.navigateUp() })     // Go back on step.
+//                    .clickable(onClick = { navController.navigateUp() })     // Go back on step.
             )
         }
     )
