@@ -40,6 +40,7 @@ import com.example.mycoffeeapp.R
 import com.example.mycoffeeapp.domain.model.Product
 import com.example.mycoffeeapp.presentation.navigation.Routes
 import com.example.mycoffeeapp.presentation.theme.LightBrown
+import com.example.mycoffeeapp.presentation.ui_components.MyBottomNavBar
 
 
 @Preview(
@@ -61,7 +62,8 @@ fun CartScreen() {
 
 
     Scaffold(
-        topBar = { CartScreenTopAppBar() }
+        topBar = { CartScreenTopAppBar() },
+        bottomBar = { MyBottomNavBar() }
     ) { innerPadding ->
 
         LazyColumn(

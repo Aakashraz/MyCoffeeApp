@@ -1,5 +1,7 @@
 package com.example.mycoffeeapp.presentation.screens.cartscreen
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,10 +16,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,12 +38,17 @@ import com.example.mycoffeeapp.presentation.theme.LightBrown
 
 
 @Composable
-fun PaymentModeSelectionCard( totalAmount: Double) {
+fun PaymentModeSelectionCard(totalAmount: Double) {
+
+    var expandDropdown by remember { mutableStateOf(false) }
+    var selectedMode by remember { mutableStateOf("Cash") }
+    val paymentModes = listOf("Mobile Banking", "Cash")
+
     Card(
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(
-            modifier = Modifier.padding(16.dp)
+            modifier = Modifier.padding(20.dp)
         ) {
 
             Row(
@@ -47,7 +60,10 @@ fun PaymentModeSelectionCard( totalAmount: Double) {
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.mobile_banking),
+                        painter = painterResource(
+                            if (selectedMode == "Mobile Banking") R.drawable.mobile_banking
+                            else R.drawable.ic_payments_rounded_24dp
+                        ),
                         contentDescription = "Mobile Banking Payment",
                         modifier = Modifier.size(24.dp),
                         tint = LightBrown
@@ -57,7 +73,7 @@ fun PaymentModeSelectionCard( totalAmount: Double) {
 
                     Column() {
                         Text(
-                            "Online",
+                            selectedMode,
                             style = MaterialTheme.typography.bodyLarge.copy(
                                 fontWeight = FontWeight.SemiBold
                             )
@@ -65,28 +81,77 @@ fun PaymentModeSelectionCard( totalAmount: Double) {
 
 //                        Spacer(modifier = Modifier.height(2.dp))
 
-                        Text(
-                            text = "$ $totalAmount",
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = LightBrown
-                        )
+                        if (selectedMode == "Mobile Banking") {
+                            Text(
+                                text = "$ $totalAmount",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = LightBrown
+                            )
+                        } else {
+                            Text(
+                                text = "$ ${totalAmount + 1}",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = LightBrown
+                            )
+                        }
+
                     }
                 }
 
-                Box{
+                Box {
                     Icon(
                         painter = painterResource(R.drawable.ic_dropdown_menu_outlined_24dp),
                         contentDescription = "Change Payment Mode",
+                        modifier = Modifier.clickable { expandDropdown = true }
                     )
+
+                    DropdownMenu(
+                        expanded = expandDropdown,
+                        onDismissRequest = { expandDropdown = false }
+                    ) {
+                        paymentModes.forEach { paymentMode ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        paymentMode,
+                                        style = MaterialTheme.typography.bodyLarge
+                                    )
+                                },
+                                onClick = {
+                                    selectedMode = paymentMode
+                                    expandDropdown = false
+                                },
+                                trailingIcon = {
+                                    Icon(
+                                        painter = painterResource(
+                                            if (paymentMode == "Mobile Banking") R.drawable.mobile_banking
+                                            else R.drawable.ic_payments_rounded_24dp
+                                        ),
+                                        contentDescription = null,
+                                        tint = LightBrown,
+                                        modifier = Modifier.size(24.dp)
+                                    )
+                                },
+                                modifier = Modifier
+                                    .padding(horizontal = 6.dp)
+                                    .background(
+                                    color = if (selectedMode == paymentMode) LightBrown.copy(alpha = 0.2f)
+                                    else Color.Transparent
+                                )
+                            )
+                        }
+                    }
                 }
 
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(20.dp))
 
             Button(
-                onClick = {  },
-                modifier = Modifier.fillMaxWidth().height(50.dp),
+                onClick = { },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(50.dp),
                 shape = RoundedCornerShape(10.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = LightBrown,
