@@ -145,7 +145,7 @@ fun PaymentModeSelectionCard(totalAmount: Double) {
 
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(28.dp))
 
             Button(
                 onClick = { },

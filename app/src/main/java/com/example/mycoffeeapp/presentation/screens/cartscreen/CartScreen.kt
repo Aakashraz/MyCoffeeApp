@@ -43,12 +43,9 @@ import com.example.mycoffeeapp.presentation.theme.LightBrown
 import com.example.mycoffeeapp.presentation.ui_components.MyBottomNavBar
 
 
-@Preview(
-    showBackground = true, showSystemUi = true,
-    device = "spec:width=411dp, height=891dp"
-)
+
 @Composable
-fun CartScreen() {
+fun CartScreen(navController: NavController) {
 
     val cartProducts = listOf(
         Product(1, "Expresso", "Strong & Rich", 2.99, R.drawable.coffee_2),
@@ -62,13 +59,13 @@ fun CartScreen() {
 
 
     Scaffold(
-        topBar = { CartScreenTopAppBar() },
-        bottomBar = { MyBottomNavBar() }
+        topBar = { CartScreenTopAppBar(navController) },
+        bottomBar = { MyBottomNavBar(navController, "Cart") }
     ) { innerPadding ->
 
         LazyColumn(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(start = 16.dp, end = 16.dp)
                 .padding(innerPadding)
         ) {
             item {

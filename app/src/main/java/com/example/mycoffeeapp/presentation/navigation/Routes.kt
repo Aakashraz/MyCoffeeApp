@@ -12,4 +12,13 @@ sealed class Routes {
 
     @Serializable
     data class Detail (val productId: Int): Routes()
+
+    @Serializable
+    object CartScreen : Routes()
+
+    @Serializable
+    object FavouritesScreen : Routes()
+
+    @Serializable
+    object ProfileScreen : Routes()
 }

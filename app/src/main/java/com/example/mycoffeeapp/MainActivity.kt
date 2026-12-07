@@ -15,8 +15,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
 //            HomeScreen()
-//            NavGraph()
-            CartScreen()
+            NavGraph()
+//            CartScreen()
 
             }
         }

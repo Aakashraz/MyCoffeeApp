@@ -10,22 +10,22 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.mycoffeeapp.R
+import com.example.mycoffeeapp.presentation.navigation.Routes
 import com.example.mycoffeeapp.presentation.theme.LightBrown
 
 
-@Preview(showBackground = true, device = "spec:width=411dp,height=891dp")
 @Composable
-fun MyBottomNavBar() {
+fun MyBottomNavBar(navController: NavController, route: String) {
 
     // Bottom Navigation Bar
     val navItems = listOf(
-        NavItem("Home", R.drawable.ic_home_rounded_24dp),
-        NavItem("Favorite", R.drawable.ic_favorite_rounded_24dp),
-        NavItem("Cart", R.drawable.ic_shopping_bag_rounded_24dp),
-        NavItem("Profile", R.drawable.ic_person_apron_rounded_filled_24dp)
+        NavItem("Home", R.drawable.ic_home_rounded_24dp, Routes.HomeScreen),
+        NavItem("Cart", R.drawable.ic_shopping_bag_rounded_24dp, Routes.CartScreen),
+        NavItem("Favorite", R.drawable.ic_favorite_rounded_24dp, Routes.FavouritesScreen),
+        NavItem("Profile", R.drawable.ic_person_apron_rounded_filled_24dp, Routes.ProfileScreen)
     )
 
     NavigationBar(
@@ -34,7 +34,16 @@ fun MyBottomNavBar() {
     ) {
         navItems.forEachIndexed { index, item ->
             NavigationBarItem(
-                onClick = {},
+                // Handling Bottom Bar navigation
+                onClick = {
+                    navController.navigate(item.routes) {
+                        popUpTo(Routes.HomeScreen) {   // Remove screens from the stack back down to the start destination.
+                            saveState = true    // Before removing those screens, save their state.
+                        }
+                        launchSingleTop = true  // Don't create a second copy if you're already on that screen
+                        restoreState = true     // When returning to a tab, restore what was saved.
+                    }
+                },
                 icon = {
                     Icon(
                         painter = painterResource(item.icon),
@@ -42,7 +51,7 @@ fun MyBottomNavBar() {
                     )
                 },
                 label = { Text( item.title) },
-                selected = true,
+                selected = item.title == route,
                 alwaysShowLabel = false,
                 colors = NavigationBarItemDefaults.colors(
                     selectedIconColor = LightBrown,
@@ -59,5 +68,6 @@ fun MyBottomNavBar() {
 
 data class NavItem (
     val title: String,
-    val icon: Int
+    val icon: Int,
+    val routes: Routes
 )
