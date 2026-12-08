@@ -60,7 +60,7 @@ fun CartScreen(navController: NavController) {
 
     Scaffold(
         topBar = { CartScreenTopAppBar(navController) },
-        bottomBar = { MyBottomNavBar(navController, "Cart") }
+        bottomBar = { MyBottomNavBar(navController) }
     ) { innerPadding ->
 
         LazyColumn(

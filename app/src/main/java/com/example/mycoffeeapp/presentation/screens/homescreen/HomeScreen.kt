@@ -36,7 +36,7 @@ fun HomeScreen(navController: NavController) {
     val location = "Kathmandu, Nepal"
 
     Scaffold(
-        bottomBar = { MyBottomNavBar(navController, "Home") }
+        bottomBar = { MyBottomNavBar(navController) }
     ) { innerPadding ->
 
         Box(
