@@ -20,7 +20,7 @@ import com.example.mycoffeeapp.R
 @OptIn(ExperimentalMaterial3Api::class)
 
 @Composable
-fun CartScreenTopAppBar(navController: NavController) {
+fun CartScreenTopAppBar() {
 
     TopAppBar(
         title = {

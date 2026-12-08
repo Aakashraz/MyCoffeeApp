@@ -8,6 +8,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.example.mycoffeeapp.presentation.screens.cartscreen.CartScreen
 import com.example.mycoffeeapp.presentation.screens.detailscreen.DetailScreen
+import com.example.mycoffeeapp.presentation.screens.favouritesscreen.FavouritesScreen
 import com.example.mycoffeeapp.presentation.screens.homescreen.HomeScreen
 import com.example.mycoffeeapp.presentation.screens.welcomescreen.WelcomeScreen
 
@@ -36,6 +37,10 @@ fun NavGraph() {
 
         composable<Routes.CartScreen> {
             CartScreen(navController)
+        }
+
+        composable<Routes.FavouritesScreen> {
+            FavouritesScreen(navController)
         }
     }
 }

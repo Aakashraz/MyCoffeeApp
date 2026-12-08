@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import com.example.mycoffeeapp.presentation.navigation.NavGraph
 import com.example.mycoffeeapp.presentation.screens.cartscreen.CartScreen
 import com.example.mycoffeeapp.presentation.screens.detailscreen.DetailScreen
+import com.example.mycoffeeapp.presentation.screens.favouritesscreen.FavouritesScreen
 import com.example.mycoffeeapp.presentation.screens.homescreen.HomeScreen
 
 class MainActivity : ComponentActivity() {
@@ -17,7 +18,7 @@ class MainActivity : ComponentActivity() {
 //            HomeScreen()
             NavGraph()
 //            CartScreen()
-
+//            FavouritesScreen()
             }
         }
     }
