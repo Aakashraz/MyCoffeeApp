@@ -10,6 +10,7 @@ import com.example.mycoffeeapp.presentation.screens.cartscreen.CartScreen
 import com.example.mycoffeeapp.presentation.screens.detailscreen.DetailScreen
 import com.example.mycoffeeapp.presentation.screens.favouritesscreen.FavouritesScreen
 import com.example.mycoffeeapp.presentation.screens.homescreen.HomeScreen
+import com.example.mycoffeeapp.presentation.screens.profilescreen.ProfileScreen
 import com.example.mycoffeeapp.presentation.screens.welcomescreen.WelcomeScreen
 
 
@@ -41,6 +42,10 @@ fun NavGraph() {
 
         composable<Routes.FavouritesScreen> {
             FavouritesScreen(navController)
+        }
+
+        composable<Routes.ProfileScreen> {
+            ProfileScreen(navController)
         }
     }
 }
