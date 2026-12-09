@@ -41,15 +41,7 @@ fun MyBottomNavBar(navController: NavController) {
         navItems.forEachIndexed { index, item ->
             NavigationBarItem(
                 // Handling Bottom Bar navigation
-                onClick = {
-                    navController.navigate(item.routes) {
-                        popUpTo(Routes.HomeScreen) {   // Remove screens from the stack back down to the start destination.
-                            saveState = true    // Before removing those screens, save their state.
-                        }
-                        launchSingleTop = true  // Don't create a second copy if you're already on that screen
-                        restoreState = true     // When returning to a tab, restore what was saved.
-                    }
-                },
+                onClick = { navController.navigateToTab(item.routes) },
                 icon = {
                     Icon(
                         painter = painterResource(item.icon),
